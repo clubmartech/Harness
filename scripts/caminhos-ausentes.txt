@@ -1,0 +1,30 @@
+# Caminhos que a camada de IA cita DE PROPÓSITO sem que existam.
+# Um por linha, com o motivo depois de `#`. Sem motivo, não entra.
+# Lido por catalogo.py --validar. Existe para o checador não virar ruído
+# que se aprende a ignorar — e para cada exceção ter dono e razão escritos.
+#
+# Formato:  <caminho como citado no texto>   # <por que não existe>
+# Exemplo (descomente e adapte):
+# conteudo/arquivo-antigo/   # extinta e citada como "não recriar"
+
+# --- Arquivos e pastas opcionais, citados na documentação do pacote ---------------
+ia/skills/interfaces.json   # contratos entre skills: opcional, só existe se o projeto os escrever
+ia/skills/_estado.tsv   # estado firme/prova das skills: opcional
+ia/skills/_disparos.jsonl   # telemetria: nasce na primeira skill disparada pelo hook
+ia/propostas   # fila de propostas: nasce na primeira proposta
+ia/cofre   # cofre cifrado: nasce no `init` do cofre, opcional
+ia/contexto/   # pasta de contexto do negócio: o projeto escolhe onde guarda
+ia/skills/proprias   # o projeto cria ao escrever a primeira skill própria
+ia/skills/externas   # idem, para skills de terceiros
+
+# --- Áreas citadas como exemplo em roles/06 (troque pelas do seu projeto) --------------
+ativos/   # área de exemplo
+ativos/marca/   # área de exemplo
+ativos/midia/   # área de exemplo
+conteudo/   # área de exemplo
+conteudo/referencias/   # área de exemplo
+conteudo/imagens/   # área de exemplo
+gestao/   # área de exemplo
+_manifestos/   # área de exemplo
+ia/AREAS.json   # áreas da raiz: opcional; o pacote traz AREAS.exemplo.json para copiar
+ia/skills/externas/   # criada ao instalar a primeira skill de terceiro

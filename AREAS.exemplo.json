@@ -1,0 +1,60 @@
+{
+  "_leia": "Declaração legível por script das áreas do projeto: onde cada uma resolve, que conteúdo guarda, o que nunca entra. É um ARQUIVO DE EXEMPLO (renomeie para AREAS.json para ligar a checagem) — troque as áreas pelas da raiz do seu projeto (o caminho deste arquivo é `areas` no harness.config.json; é opcional: sem ele, o doctor só avisa). Existe pelo mesmo motivo de FONTE-DE-VERDADE.json: o índice do projeto descreve as áreas em prosa, e nenhuma rotina lê prosa. Quem lê: catalogo.py (decide o que é caminho de área ao conferir caminhos citados) e doctor.sh §4c (confere área declarada × pasta no disco, nos dois sentidos).",
+  "versao": 1,
+  "regra_da_raiz": "A raiz contém apenas as áreas declaradas em 'areas', o INDICE.md, os arquivos de instrução de IA que os runtimes só leem na raiz (CLAUDE.md, AGENTS.md) e os diretórios gerados (declarados em FONTE-DE-VERDADE.json). Qualquer outro arquivo ou pasta solta na raiz é defeito, não exceção silenciosa. Arquivos extras permitidos na raiz entram em 'arquivos_na_raiz'.",
+  "arquivos_na_raiz": ["README.md", "marca.json", "CONTEXTO-DO-PROJETO.md", "harness.config.json"],
+  "notacao": {
+    "<area>/...": "relativo à raiz do projeto. É a notação padrão das skills, dos agentes e do INDICE.",
+    "regra": "Nunca fixe /Users/<usuário>/... . O mesmo projeto monta em usuários e máquinas diferentes; use caminho relativo à raiz (PROJETO_RAIZ)."
+  },
+  "areas": [
+    {
+      "nome": "ia",
+      "canonico": true,
+      "guarda": "a camada de IA que opera sobre o projeto: skills (skills/), agentes (agents/), comandos (comandos/), regras e guard-rails (roles/), loops (loops/), fila de propostas (propostas/), cofre cifrado (cofre/), scripts de manutenção (scripts/) e relatórios.",
+      "nunca_entra": [
+        "segredo em claro de qualquer espécie — chave, token, senha, service account (o projeto replica em toda máquina com acesso)",
+        "código de produto",
+        "acervo editorial ou de marca — isso é das outras áreas"
+      ],
+      "observacao": "É a fonte de verdade dos diretórios gerados .claude/, .agents/, .antigravity/ e .codex/."
+    },
+    {
+      "nome": "ativos",
+      "canonico": true,
+      "guarda": "marca, design e mídia: logos, fontes, fotos, imagens, vídeos e apresentações.",
+      "nunca_entra": [
+        "código",
+        "texto editorial — isso é de conteudo/"
+      ]
+    },
+    {
+      "nome": "conteudo",
+      "canonico": true,
+      "guarda": "produção editorial e pesquisa: canais, assuntos, palavras-chave, referências, materiais ricos.",
+      "nunca_entra": [
+        "código",
+        "asset de marca — isso é de ativos/"
+      ]
+    },
+    {
+      "nome": "gestao",
+      "canonico": true,
+      "guarda": "administrativo: CRM, domínio, ferramentas e documentos de operação do negócio (briefings, comprovantes, relatórios de fornecedor).",
+      "nunca_entra": [
+        "dado pessoal de terceiro sem base legal e finalidade",
+        "código"
+      ]
+    },
+    {
+      "nome": "_manifestos",
+      "canonico": true,
+      "guarda": "o registro datado de cada reorganização do acervo: uma pasta por data, com CSV de movimentação (id, origem, destino, quando) e de pastas vazias.",
+      "nunca_entra": [
+        "qualquer coisa que não seja registro de movimentação"
+      ],
+      "observacao": "É a prova de auditoria que falta quando áreas inteiras somem numa operação feita no gerenciador de arquivos: sem manifesto, não há como reconstituir o que foi para onde."
+    }
+  ],
+  "conferir": "bash <scripts>/doctor.sh — a seção 'Áreas do projeto' valida este arquivo contra o disco."
+}

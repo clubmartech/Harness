@@ -1,0 +1,58 @@
+{
+ "_leia": "REGISTRO DE EXEMPLO. Declaração legível por script de todo loop da camada de IA: o que roda de novo sem alguém digitar o pedido. Regra em roles/07-engenharia-de-loop.md; validação em scripts/loops.py (o doctor.sh chama). Loop fora deste arquivo não tem estado, diário nem portão — é exatamente o que a regra proíbe. Os dois loops abaixo são exemplos neutros que usam scripts deste pacote; apague-os ou troque pelos seus. Todo caminho é relativo à raiz do projeto (layout padrão `ia/`; ajuste se mudou o harness.config.json). Campos de cada loop: id (kebab-case, igual à pasta ia/loops/<id>/) · objetivo · nao_faz (lista do que o loop nunca faz) · age = relata | propoe | prepara | altera (do menos ao mais arriscado) · estagio = 1 a 4 de roles/03-execucao-e-automacao.md · gatilho (texto livre) · gatilho_tipo = relogio (cron, launchd, /loop, /schedule) | evento (hook) | pedido (alguém pede) · cadencia_horas = intervalo esperado entre rodadas (null = por evento ou sob demanda; o validador acusa atraso acima do dobro) · executor (script, comando ou agente) · verificador (quem confere; diferente do executor quando age = prepara ou altera) · estado (ESTADO.md do loop) · log (execucoes.jsonl, só loops.py --registrar escreve) · orcamento · parada · escala_para · dono (papel, não nome) · registrado_em (AAAA-MM-DD). Opcionais: toca_externo (publica, envia, gasta ou mexe em produção: nunca estágio 4) · reversivel (obrigatório para 'altera' no estágio 4) · autorizado_por (arquivo de regra que permite a um loop por relógio alterar algo; tem de citar o id do loop) · pausado (motivo; apague para retomar). No topo: circuito (limites do disjuntor) e, opcional, teto_por_age = {\"altera\": 2} para um teto de estágio por tipo de ação mais rígido que o padrão. 'aposentados' guarda loops encerrados, com o motivo. Os dois loops de exemplo aparecem como 'atrasado' no doctor até rodarem de verdade (ou até você apagá-los daqui): é o validador cobrando loop registrado que não roda.",
+ "versao": 1,
+ "atualizado_em": "2026-12-05",
+ "circuito": {
+  "falhas_seguidas": 3,
+  "mesmo_erro": 2,
+  "_porque": "Loop que falha tenta de novo para sempre e queima contexto sobre um problema que não sabe resolver. Três falhas seguidas, ou o mesmo erro duas vezes, abrem o circuito: loops.py --checar passa a sair 2 até um humano ler o diário e decidir. Nunca aumentar o limite para continuar rodando."
+ },
+ "loops": [
+  {
+   "id": "vigia-doctor",
+   "objetivo": "Rodar o doctor.sh sem ninguém pedir e avisar só quando houver problema.",
+   "nao_faz": [
+    "consertar o que acusou",
+    "notificar quando está tudo certo"
+   ],
+   "age": "relata",
+   "estagio": 4,
+   "gatilho": "launchd, toda segunda às 9h (ia/scripts/agendar-vigia.sh instala, por máquina)",
+   "gatilho_tipo": "relogio",
+   "cadencia_horas": 168,
+   "executor": "ia/scripts/vigia.sh",
+   "verificador": "não se aplica — só relata; quem lê o alerta é o humano",
+   "estado": "ia/loops/vigia-doctor/ESTADO.md",
+   "log": "ia/loops/vigia-doctor/execucoes.jsonl",
+   "orcamento": "uma execução do doctor por semana; sem modelo de linguagem, custo zero de token",
+   "parada": "termina a cada execução; notifica só com linha '!'",
+   "escala_para": "notificação do macOS + ~/Library/Logs/<agendamento.prefixo>-doctor.log",
+   "dono": "responsável pelo projeto",
+   "registrado_em": "2026-12-05"
+  },
+  {
+   "id": "checagem-cripto",
+   "objetivo": "Medir toda semana a troca de chaves (TLS e SSH), o TLS 1.3 dos endpoints e as versões do servidor contra a linha de base, avisar regressão ou melhoria disponível e cobrar a revisão trimestral.",
+   "nao_faz": [
+    "mudar servidor, proxy, sshd, ~/.ssh/config, certificado ou chave",
+    "afrouxar a linha de base para a checagem passar",
+    "notificar quando está tudo no esperado"
+   ],
+   "age": "relata",
+   "estagio": 4,
+   "gatilho": "launchd, toda segunda às 9h10 (ia/scripts/agendar-checagem-cripto.sh instala, por máquina); na mão: python3 ia/scripts/checagem-cripto.py",
+   "gatilho_tipo": "relogio",
+   "cadencia_horas": 168,
+   "executor": "ia/scripts/checagem-cripto.py",
+   "verificador": "não se aplica — só relata; quem lê o alerta é o humano",
+   "estado": "ia/loops/checagem-cripto/ESTADO.md",
+   "log": "ia/loops/checagem-cripto/execucoes.jsonl",
+   "orcamento": "uma medição por semana (~2 min, algumas dezenas de conexões); sem modelo de linguagem, custo zero de token",
+   "parada": "termina a cada execução; notifica só com linha '!' ou '↑'",
+   "escala_para": "responsável pelo projeto, por notificação do macOS e item em Aguardando humano",
+   "dono": "responsável pelo projeto",
+   "registrado_em": "2026-12-05"
+  }
+ ],
+ "aposentados": []
+}

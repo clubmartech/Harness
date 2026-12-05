@@ -1,0 +1,42 @@
+{
+  "_leia": "Configuração do harness de IA. Todo caminho é relativo à raiz do projeto (PROJETO_RAIZ; sem ela, CLAUDE_PROJECT_DIR; sem ela, a pasta acima da pasta `ia/` em que os scripts estão; por último, o diretório atual). Variável HARNESS_CONFIG aponta para outro arquivo de configuração. Qualquer chave omitida volta ao padrão deste arquivo; chave começada por `_` é comentário. Documentação: scripts/README.md, seção 'Configuração'.",
+  "ai_dir": "ia",
+  "scripts": "ia/scripts",
+  "skills": "ia/skills",
+  "fonte_skills": "ia/skills/proprias",
+  "fonte_externas": "ia/skills/externas",
+  "fonte_agentes": "ia/agents",
+  "fonte_comandos": "ia/comandos",
+  "fonte_roles": "ia/roles",
+  "fonte_loops": "ia/loops",
+  "registro_loops": "ia/loops/REGISTRO.json",
+  "fonte_de_verdade": "ia/FONTE-DE-VERDADE.json",
+  "areas": "ia/AREAS.json",
+  "contratos_skills": "ia/skills/interfaces.json",
+  "estado_skills": "ia/skills/_estado.tsv",
+  "disparos": "ia/skills/_disparos.jsonl",
+  "catalogo_gerado": "ia/skills/CATALOGO-GERADO.md",
+  "interfaces_md": "ia/skills/INTERFACES.md",
+  "propostas": "ia/propostas",
+  "cofre_dir": "ia/cofre",
+  "indice": "INDICE.md",
+  "contexto_projeto": "CONTEXTO-DO-PROJETO.md",
+  "prefixo_proprias": "",
+  "teto_description": 700,
+  "runtimes": {
+    "skills": [".claude/skills", ".agents/skills", ".antigravity/skills"],
+    "agentes_md": ".claude/agents",
+    "agentes_toml": ".codex/agents",
+    "comandos": ".claude/commands"
+  },
+  "sincronizacao": {
+    "_leia": "Guarda opcional para pasta sincronizada por nuvem (Google Drive, Dropbox, OneDrive). Desligada por padrão. Com `ativa: true` e metodo `rclone`, compara o inventário do disco com o do remote; informe o remote em `remote` ou na variável HARNESS_RCLONE (ex.: `meudrive:Projeto/`).",
+    "ativa": false,
+    "metodo": "rclone",
+    "remote": "",
+    "teto_s": 60
+  },
+  "agendamento": {
+    "prefixo": "harness"
+  }
+}

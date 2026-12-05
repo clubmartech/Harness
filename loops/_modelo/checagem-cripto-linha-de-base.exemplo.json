@@ -1,0 +1,10 @@
+{
+  "_leia": "Modelo da linha de base do loop checagem-cripto. Copie para <fonte_loops>/checagem-cripto/linha-de-base.json e troque os hosts pelos seus. Todos os hosts abaixo são fictícios (exemplo.com). Chaves: web_pq = HTTPS que deve negociar troca de chaves híbrida pós-quântica; tls13_obrigatorio = endpoints que devem recusar TLS 1.2; email_classico_aceito = host:porta -> motivo de aceitar troca clássica (avisa quando passar a oferecer ML-KEM); ssh_pq = aliases do ~/.ssh/config que devem negociar troca pós-quântica; ssh_classico_aceito = alias -> motivo; servidor = (opcional) alias SSH de um servidor para ler versões; revisao = data da última revisão de melhorias e intervalo.",
+  "web_pq": ["www.exemplo.com", "app.exemplo.com"],
+  "tls13_obrigatorio": ["painel.exemplo.com"],
+  "email_classico_aceito": {"mail.exemplo.com:993": "provedor de e-mail ainda sem ML-KEM"},
+  "ssh_pq": ["servidor-exemplo"],
+  "ssh_classico_aceito": {},
+  "servidor": {"alias": "servidor-exemplo", "openssh_min": "9.9", "openssl_min": "3.5"},
+  "revisao": {"ultima": "2026-01-01", "intervalo_dias": 90, "ficha": "ficha de segurança do seu projeto"}
+}

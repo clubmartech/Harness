@@ -1,0 +1,68 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -r \"$CLAUDE_PROJECT_DIR/ia/scripts/registrar-disparo.sh\" ] || exit 0; bash \"$CLAUDE_PROJECT_DIR/ia/scripts/registrar-disparo.sh\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -r \"$CLAUDE_PROJECT_DIR/ia/scripts/guard-gerado.sh\" ] || { grep -E '/\\.(claude|agents|antigravity|codex)/(skills|agents|commands)/' >/dev/null && { echo 'BLOQUEADO: guard-gerado.sh indisponível (a pasta sincronizada ainda não entregou ia/scripts); escrita em pasta gerada fica recusada até ele voltar.' >&2; exit 2; }; exit 0; }; bash \"$CLAUDE_PROJECT_DIR/ia/scripts/guard-gerado.sh\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|mcp__terminal__run_in_terminal",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -r \"$CLAUDE_PROJECT_DIR/ia/scripts/guard-cofre.sh\" ] || { grep -Ei 'cofre|keychain' >/dev/null && { echo 'BLOQUEADO: guard-cofre.sh indisponível (a pasta sincronizada ainda não entregou ia/scripts); comando que cita o cofre fica recusado até ele voltar.' >&2; exit 2; }; exit 0; }; bash \"$CLAUDE_PROJECT_DIR/ia/scripts/guard-cofre.sh\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "[ -r \"$CLAUDE_PROJECT_DIR/ia/scripts/guard-rm.sh\" ] || { grep -E '(^|[^[:alnum:]_.-]|\\\\n)rm[[:space:]]' >/dev/null && { echo 'BLOQUEADO: guard-rm.sh indisponível (a pasta sincronizada ainda não entregou ia/scripts); comando com rm fica recusado até ele voltar. Descarte: mv <alvo> ~/.Trash/' >&2; exit 2; }; exit 0; }; bash \"$CLAUDE_PROJECT_DIR/ia/scripts/guard-rm.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -r \"$CLAUDE_PROJECT_DIR/ia/scripts/sugerir-rota.py\" ] || exit 0; PYTHONDONTWRITEBYTECODE=1 python3 \"$CLAUDE_PROJECT_DIR/ia/scripts/sugerir-rota.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -r \"$CLAUDE_PROJECT_DIR/ia/scripts/propostas.py\" ] || exit 0; PYTHONDONTWRITEBYTECODE=1 python3 \"$CLAUDE_PROJECT_DIR/ia/scripts/propostas.py\" --contexto",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "[ -r \"$CLAUDE_PROJECT_DIR/ia/scripts/loops.py\" ] || exit 0; PYTHONDONTWRITEBYTECODE=1 python3 \"$CLAUDE_PROJECT_DIR/ia/scripts/loops.py\" --contexto",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

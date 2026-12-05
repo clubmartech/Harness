@@ -1,0 +1,142 @@
+{
+  "_leia": "ARQUIVO DE EXEMPLO. Declaração legível por script de quem é original e quem é cópia gerada nesta árvore (caminho: `fonte_de_verdade` no harness.config.json). Existe porque uma rotina de deduplicação que escolhe qual cópia sobreviver por semelhança de conteúdo pode apagar o canônico e manter uma réplica — e o README dizia em texto qual era a fonte, mas nenhuma rotina lê texto. Os caminhos abaixo seguem o layout padrão (`ia/`); ajuste se mudou o harness.config.json. Quem lê: doctor.sh §4b (canônico vazio, inversão, gerado sem marcador) e install.sh (escreve o marcador em cada gerado). Campos opcionais de cada item de 'canonico': opcional (true = não acusa se a pasta não existir) e pode_ficar_vazio (true = não acusa pasta vazia).",
+  "versao": 1,
+  "regra": "Em qualquer conflito, deduplicação ou merge: o CANÔNICO vence e o GERADO é descartável. Nunca resolver a favor do gerado. Na dúvida sobre qual caminho é qual, este arquivo decide — não a data de modificação, não o tamanho, não qual foi encontrado primeiro.",
+  "canonico": [
+    {
+      "caminho": "ia/skills/proprias",
+      "o_que_e": "skills próprias, transferíveis; contratos em ia/skills/interfaces.json (opcional)",
+      "editar_aqui": true
+    },
+    {
+      "caminho": "ia/skills/externas",
+      "o_que_e": "skills de terceiros curadas e fichas de origem; originais preservados",
+      "editar_aqui": false,
+      "observacao": "conteúdo de terceiro não se edita; customiza-se por cima. A ficha ORIGEM é que se edita.",
+      "pode_ficar_vazio": true,
+      "opcional": true
+    },
+    {
+      "caminho": "ia/agents",
+      "o_que_e": "agentes executores",
+      "editar_aqui": true
+    },
+    {
+      "caminho": "ia/comandos",
+      "o_que_e": "comandos de barra",
+      "editar_aqui": true
+    },
+    {
+      "caminho": "ia/roles",
+      "o_que_e": "regras e guard-rails; vencem a skill",
+      "editar_aqui": true
+    },
+    {
+      "caminho": "ia/loops",
+      "o_que_e": "registro, estado e diário dos loops; a memória deles",
+      "editar_aqui": true
+    },
+    {
+      "caminho": "ia/cofre",
+      "o_que_e": "segredos CIFRADOS (servidor, conexão, token, chave) — só se escreve pelo cofre.py da pasta de scripts",
+      "editar_aqui": false,
+      "observacao": "IRRECUPERÁVEL: não há gerado de onde reconstruir e, sem a chave mestra (Keychain + gerenciador de senhas), o conteúdo não volta. Nunca deduplicar, mover nem 'limpar' por semelhança; um .cofre parecido com outro .cofre NÃO é cópia. Remova este item se o projeto não usa o cofre.",
+      "opcional": true
+    }
+  ],
+  "gerados": [
+    {
+      "caminho": ".claude/skills",
+      "origem": "ia/skills",
+      "gerador": "ia/scripts/install.sh",
+      "gerador_parcial": "python3 ia/scripts/sincronizar-skill.py <nome> — valida somente a skill própria selecionada, preserva as demais e verifica paridade; não substitui doctor.sh."
+    },
+    {
+      "caminho": ".agents/skills",
+      "origem": "ia/skills",
+      "gerador": "ia/scripts/install.sh",
+      "gerador_parcial": "python3 ia/scripts/sincronizar-skill.py <nome>"
+    },
+    {
+      "caminho": ".antigravity/skills",
+      "origem": "ia/skills",
+      "gerador": "ia/scripts/install.sh",
+      "gerador_parcial": "python3 ia/scripts/sincronizar-skill.py <nome>"
+    },
+    {
+      "caminho": ".claude/agents",
+      "origem": "ia/agents",
+      "gerador": "ia/scripts/install.sh"
+    },
+    {
+      "caminho": ".codex/agents",
+      "origem": "ia/agents",
+      "gerador": "ia/scripts/install.sh",
+      "observacao": "TOML convertido, não copiado (ia/scripts/agente-para-toml.py). Espelho mantido à mão deriva: dois runtimes, dois agentes com o mesmo nome."
+    },
+    {
+      "caminho": ".claude/commands",
+      "origem": "ia/comandos",
+      "gerador": "ia/scripts/install.sh"
+    }
+  ],
+  "marcador_nos_gerados": "_GERADO-NAO-EDITAR.txt",
+  "como_reconstruir": "bash ia/scripts/install.sh — reescreve todos os gerados a partir do canônico. O inverso não existe e não deve ser improvisado: se o canônico se perder, a recuperação a partir de um gerado é um incidente, não uma rotina.",
+  "conferir": "bash ia/scripts/doctor.sh — a seção 'Fonte de verdade' valida este arquivo contra o disco.",
+  "canonico_arquivos": {
+    "_leia": "Arquivos (não pastas) canônicos; o doctor.sh §4b confere só pastas.",
+    "lista": [
+      {
+        "caminho": "ia/skills/interfaces.json",
+        "o_que_e": "contratos de entrada, saída, contexto e relações entre skills (opcional); adaptações explícitas de runtime",
+        "editar_aqui": true
+      },
+      {
+        "caminho": "AGENTS.md",
+        "o_que_e": "mapa canônico da raiz, lido por todas as IAs",
+        "editar_aqui": true
+      },
+      {
+        "caminho": "CLAUDE.md",
+        "o_que_e": "entrada do Claude Code: importa @AGENTS.md e guarda só o exclusivo do Claude",
+        "editar_aqui": true
+      },
+      {
+        "caminho": ".claude/settings.json",
+        "o_que_e": "hooks, plugins e marketplaces do Claude Code no projeto; mantido à mão (modelo: ia/settings.hooks.json)",
+        "editar_aqui": true
+      },
+      {
+        "caminho": ".codex/hooks.json",
+        "o_que_e": "hooks do Codex; espelho à mão dos hooks de .claude/settings.json. Mude os dois juntos — hooks.py --validar (doctor.sh §4e) acusa a diferença.",
+        "editar_aqui": true
+      }
+    ]
+  },
+  "gerados_arquivos": {
+    "interfaces": {
+      "lista": [
+        "ia/skills/INTERFACES.md",
+        "ia/skills/proprias/*/references/interface.md"
+      ],
+      "gerador": "python3 ia/scripts/interfaces.py --gerar",
+      "observacao": "métodos originais de fornecedores são preservados; o runtime inclui a adaptação declarada pelo contrato"
+    },
+    "catalogo_skills": {
+      "arquivo": "ia/skills/CATALOGO-GERADO.md",
+      "gerador": "python3 ia/scripts/catalogo.py --gerar",
+      "gerador_parcial": "python3 ia/scripts/sincronizar-skill.py <nome>"
+    }
+  },
+  "sistemas_de_contexto": {
+    "decisao": "Memória pessoal e contexto do projeto são sistemas complementares, não duplicatas. Uma fonte canônica por tipo de informação; não fundir armazenamento pessoal e compartilhado por semelhança de nome.",
+    "pessoal": {
+      "escopo": "preferências e decisões explícitas de uma pessoa; privado, por máquina (ex.: ~/.claude/)",
+      "nao_copiar_para_projeto": true
+    },
+    "projeto": {
+      "escopo": "negócio, marca, voz autorizada, métodos e governança; compartilhado (CONTEXTO-DO-PROJETO.md e a pasta de contexto)"
+    },
+    "atualizacao_padrao": "Consultar a fonte canônica pertinente antes de usar informação mutável; corrigir na origem com evidência e histórico, regenerar consumidores e verificar paridade. Data recente de uma cópia não lhe dá autoridade."
+  }
+}
